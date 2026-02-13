@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    text-align: center;
+    background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    top: 40vh;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #b30059;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    margin: 15px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background-color: #ff4d88;
+    color: white;
+}
+
+#yesBtn:hover {
+    background-color: #ff1a66;
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background-color: white;
+    color: #ff4d88;
+    border: 2px solid #ff4d88;
+    position: absolute;
+}
+
+.roses {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.imgur.com/5b3ZQpL.png');
+    background-size: cover;
+    display: none;
+    animation: fadeIn 2s ease-in-out forwards;
+}
+
+.letter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 600px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.2);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="questionBox">
+    <h1 id="question">Will you be my Valentine? 💕</h1>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<div class="roses" id="roseScreen">
+    <div class="letter">
+        <h2>My Love 💌</h2>
+        <p>
+            <!-- ✨ TYPE YOUR LETTER HERE ✨ -->
+            You are the most beautiful part of my life.  
+            Every day with you feels magical.  
+            Thank you for being you.  
+            Happy Valentine’s Day ❤️
+        </p>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const question = document.getElementById("question");
+const roseScreen = document.getElementById("roseScreen");
+const questionBox = document.getElementById("questionBox");
+
+const noMessages = [
+    "Are you sure? 🥺",
+    "Really sure?? 😢",
+    "Think again 😭",
+    "But I'd bring you chocolates 🍫",
+    "Please? 💔",
+    "Are u suuure? :<",
+    "Last chance 😔"
+];
+
+let messageIndex = 0;
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+noBtn.addEventListener("click", () => {
+    question.innerText = noMessages[messageIndex % noMessages.length];
+    messageIndex++;
+});
+
+yesBtn.addEventListener("click", () => {
+    questionBox.style.display = "none";
+    roseScreen.style.display = "block";
+});
+</script>
+
+</body>
+</html>
